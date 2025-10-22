@@ -1,0 +1,41 @@
+#![feature(linked_list_remove)]
+#![feature(linked_list_retain)]
+extern crate core;
+
+use crate::h2o::Element;
+use crate::print_in_order::multi_thread_foo;
+
+mod auto_bank;
+mod circular_deque;
+mod circular_queue;
+mod flatten_nested_list;
+mod h2o;
+mod lfu_cache;
+mod lru_cache_on;
+mod lru_cache_rc_refcell;
+mod lru_cache_unsafe;
+mod philosophers_eating;
+mod print_in_order;
+mod stack_using_linkedlist;
+mod stack_using_vec;
+mod stack_using_vecdeque;
+
+pub trait LoopPrint {
+    fn loop_print(&self);
+}
+
+pub trait MoleculeCheck {
+    fn check(&self) -> bool;
+}
+
+pub trait Productor {
+    fn produce(&self) -> Element;
+}
+
+fn main() {
+    // auto_bank::call_bank();
+
+    println!("hello world");
+
+    multi_thread_foo()
+}
