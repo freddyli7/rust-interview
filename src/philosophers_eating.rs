@@ -1,8 +1,8 @@
+use log::info;
 use rand::Rng;
 use std::sync::{Arc, Condvar, Mutex};
 use std::thread;
 use std::time::Duration;
-use log::info;
 
 struct Table {
     chopstick_1_cond: Arc<Condvar>,
@@ -41,7 +41,10 @@ impl Philosopher {
         let mut rng = rand::rng();
         let philosopher_thinking_time: u64 = rng.random_range(1..5);
 
-        info!("[philosopher {}] is thinking for {} sec", self.id, philosopher_thinking_time);
+        info!(
+            "[philosopher {}] is thinking for {} sec",
+            self.id, philosopher_thinking_time
+        );
 
         thread::sleep(Duration::from_secs(philosopher_thinking_time));
     }
@@ -50,7 +53,10 @@ impl Philosopher {
         let mut rng = rand::rng();
         let philosopher_eating_time: u64 = rng.random_range(1..2);
 
-        info!("[philosopher {}] is eating for {} sec", self.id, philosopher_eating_time);
+        info!(
+            "[philosopher {}] is eating for {} sec",
+            self.id, philosopher_eating_time
+        );
 
         thread::sleep(Duration::from_secs(philosopher_eating_time));
     }
@@ -59,22 +65,19 @@ impl Philosopher {
 fn philosopher_run(philosopher: Philosopher, table: Arc<Table>) {
     let mut philosopher_chopstick_a = Arc::new(Mutex::new(false));
     let mut philosopher_chopstick_b = Arc::new(Mutex::new(false));
-    let who:u8 = philosopher.id;
+    let who: u8 = philosopher.id;
     match philosopher.id {
         1 => {
             philosopher_chopstick_a = table.chopstick_1_status.clone();
             philosopher_chopstick_b = table.chopstick_3_status.clone();
-
         }
         2 => {
             philosopher_chopstick_a = table.chopstick_1_status.clone();
             philosopher_chopstick_b = table.chopstick_2_status.clone();
-
         }
         3 => {
             philosopher_chopstick_a = table.chopstick_2_status.clone();
             philosopher_chopstick_b = table.chopstick_3_status.clone();
-
         }
         _ => unimplemented!("not supported yet"),
     };
@@ -89,8 +92,7 @@ fn philosopher_run(philosopher: Philosopher, table: Arc<Table>) {
             philosopher.thinking()
         } else {
             // check chopstick status
-            // if both chopsticks are available, start eating
-            // otherwise skip
+            // if both chopsticks are available, start eating otherwise skip
             {
                 info!("[philosopher {}] wants to eat", who);
                 let mut chopstick_1_status = philosopher_chopstick_a.lock().unwrap();
@@ -111,7 +113,10 @@ fn philosopher_run(philosopher: Philosopher, table: Arc<Table>) {
                 let mut chopstick_3_status = philosopher_chopstick_b.lock().unwrap();
                 *chopstick_1_status = false;
                 *chopstick_3_status = false;
-                info!("[philosopher {}] is done eating and put chopsticks back", who);
+                info!(
+                    "[philosopher {}] is done eating and put chopsticks back",
+                    who
+                );
             }
         }
     }
@@ -127,7 +132,6 @@ fn start() {
     let philosopher_2 = Philosopher::new(2);
     let philosopher_3 = Philosopher::new(3);
 
-    // philosopher_1 with chopstick_1 and chopstick_3 and table_1
     thread::spawn(move || philosopher_run(philosopher_1, table_1));
     thread::spawn(move || philosopher_run(philosopher_2, table_2));
     thread::spawn(move || philosopher_run(philosopher_3, table_3));

@@ -16,6 +16,7 @@ mod lru_cache_rc_refcell;
 mod lru_cache_unsafe;
 mod philosophers_eating;
 mod print_in_order;
+mod single_resource;
 mod stack_using_linkedlist;
 mod stack_using_vec;
 mod stack_using_vecdeque;
