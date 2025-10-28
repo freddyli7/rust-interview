@@ -111,9 +111,9 @@ where
 {
     pub fn new(o_source: O, h_source: H) -> Self {
         Self {
-            oxygen_cond: Arc::new(Default::default()),
+            oxygen_cond: Arc::new(Condvar::new()),
             oxygen_produce_flag: Arc::new(Mutex::new(0)),
-            hydrogen_cond: Arc::new(Default::default()),
+            hydrogen_cond: Arc::new(Condvar::new()),
             hydrogen_produce_flag: Arc::new(Mutex::new(0)),
             oxygen_factory: o_source,
             hydrogen_factory: h_source,

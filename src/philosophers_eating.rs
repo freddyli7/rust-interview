@@ -18,11 +18,11 @@ struct Table {
 impl Table {
     fn new() -> Self {
         Self {
-            chopstick_1_cond: Arc::new(Default::default()),
+            chopstick_1_cond: Arc::new(Condvar::new()),
             chopstick_1_status: Arc::new(Mutex::new(false)),
-            chopstick_2_cond: Arc::new(Default::default()),
+            chopstick_2_cond: Arc::new(Condvar::new()),
             chopstick_2_status: Arc::new(Mutex::new(false)),
-            chopstick_3_cond: Arc::new(Default::default()),
+            chopstick_3_cond: Arc::new(Condvar::new()),
             chopstick_3_status: Arc::new(Mutex::new(false)),
         }
     }

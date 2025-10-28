@@ -71,7 +71,7 @@ fn start() {
     let resource_lock2 = Arc::clone(&resource_lock);
     let resource_lock3 = Arc::clone(&resource_lock);
 
-    let r_cond1: Arc<Condvar> = Arc::new(Default::default());
+    let r_cond1: Arc<Condvar> = Arc::new(Condvar::new());
     let r_cond2 = Arc::clone(&r_cond1);
     let r_cond3 = Arc::clone(&r_cond1);
 

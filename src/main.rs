@@ -1,5 +1,6 @@
 #![feature(linked_list_remove)]
 #![feature(linked_list_retain)]
+#![feature(mpmc_channel)]
 extern crate core;
 
 use crate::h2o::Element;
@@ -20,6 +21,7 @@ mod single_resource;
 mod stack_using_linkedlist;
 mod stack_using_vec;
 mod stack_using_vecdeque;
+mod worker_pool;
 
 pub trait LoopPrint {
     fn loop_print(&self);
