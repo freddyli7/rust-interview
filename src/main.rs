@@ -7,6 +7,7 @@ use crate::h2o::Element;
 use crate::print_in_order::multi_thread_foo;
 
 mod auto_bank;
+mod bitmask;
 mod circular_deque;
 mod circular_queue;
 mod flatten_nested_list;
