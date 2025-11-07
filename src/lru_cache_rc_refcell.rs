@@ -68,7 +68,7 @@ struct DoublyLinkedList<K, V> {
 }
 
 #[derive(Debug)]
-pub struct LRUCacheRerCell<K, V> {
+pub struct LRUCacheRefCell<K, V> {
     cap: usize,
     order_tracker: DoublyLinkedList<K, V>, // order tracker with key-value pair
     cache_store: HashMap<K, Rc<RefCell<Node<K, V>>>>, // key -> node mapping
@@ -107,6 +107,7 @@ where
         }
     }
 
+    // remove one of the nodes
     fn detach(&mut self, node: Rc<RefCell<Node<K, V>>>) {
         // get the prev and next node of the target
         let prev = node.borrow().prev.clone();
@@ -171,7 +172,7 @@ where
     }
 }
 
-impl<K, V> LRUCacheRerCell<K, V>
+impl<K, V> LRUCacheRefCell<K, V>
 where
     K: Display + Eq + Hash + Clone,
     V: Clone + Copy,
@@ -233,7 +234,7 @@ where
 
 #[test]
 fn test_lru_cache_new() {
-    let lru_cache = LRUCacheRerCell::<i32, i32>::new(5);
+    let lru_cache = LRUCacheRefCell::<i32, i32>::new(5);
     assert_eq!(lru_cache.cap, 5);
     assert_eq!(lru_cache.cache_store.len(), 0);
     assert_eq!(lru_cache.order_tracker.head, None);
@@ -244,7 +245,7 @@ fn test_lru_cache_new() {
 
 #[test]
 fn test_lru_cache_put_less_than_capacity() {
-    let mut lru_cache = LRUCacheRerCell::<u64, u128>::new(5);
+    let mut lru_cache = LRUCacheRefCell::<u64, u128>::new(5);
 
     lru_cache.put(1, 11);
     lru_cache.put(2, 22);
@@ -260,7 +261,7 @@ fn test_lru_cache_put_less_than_capacity() {
 
 #[test]
 fn test_lru_cache_put_greater_than_capacity() {
-    let mut lru_cache = LRUCacheRerCell::<i32, i32>::new(5);
+    let mut lru_cache = LRUCacheRefCell::<i32, i32>::new(5);
     lru_cache.put(1, 11);
     lru_cache.put(2, 22);
     lru_cache.put(3, 33);

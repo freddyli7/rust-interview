@@ -23,6 +23,7 @@ mod stack_using_linkedlist;
 mod stack_using_vec;
 mod stack_using_vecdeque;
 mod worker_pool;
+mod asyna_await;
 
 pub trait LoopPrint {
     fn loop_print(&self);
