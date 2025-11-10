@@ -6,6 +6,7 @@ extern crate core;
 use crate::h2o::Element;
 use crate::print_in_order::multi_thread_foo;
 
+mod async_await;
 mod auto_bank;
 mod bitmask;
 mod circular_deque;
@@ -16,6 +17,7 @@ mod lfu_cache;
 mod lru_cache_on;
 mod lru_cache_rc_refcell;
 mod lru_cache_unsafe;
+mod most_water;
 mod philosophers_eating;
 mod print_in_order;
 mod single_resource;
@@ -23,7 +25,6 @@ mod stack_using_linkedlist;
 mod stack_using_vec;
 mod stack_using_vecdeque;
 mod worker_pool;
-mod asyna_await;
 
 pub trait LoopPrint {
     fn loop_print(&self);

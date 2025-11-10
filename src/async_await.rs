@@ -39,11 +39,11 @@ async fn fetch_url(url: &str) -> Result<String, reqwest::Error> {
     // Suspends the async function until the future completes.
     // Doesn’t block the thread — the runtime schedules other tasks.
     let resp = reqwest::get(url).await?; // Await the HTTP response
-    let body = resp.text().await?;       // Await the body
+    let body = resp.text().await?; // Await the body
     Ok(body)
 }
 
 #[test]
-fn test_fetch_urls(){
+fn test_fetch_urls() {
     fetch_url_executor()
 }
