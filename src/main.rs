@@ -21,12 +21,14 @@ mod lru_cache_rc_refcell;
 mod lru_cache_unsafe;
 mod most_water;
 mod philosophers_eating;
+mod prefix_trie;
 mod print_in_order;
 mod single_resource;
 mod stack_using_linkedlist;
 mod stack_using_vec;
 mod stack_using_vecdeque;
 mod swap_nodes;
+mod word_dictionary;
 mod worker_pool;
 
 pub trait LoopPrint {
