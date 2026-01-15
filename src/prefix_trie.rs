@@ -19,7 +19,7 @@ use std::str::Chars;
 //          └─ l
 //              └─ e (end)
 
-#[derive(Default)]
+#[derive(Default, Debug)]
 struct Node {
     children: HashMap<char, Box<Node>>,
     // this only marks if a word ends here, does not stop traversal the longer words
@@ -27,6 +27,7 @@ struct Node {
     is_end: bool,
 }
 
+#[derive(Debug)]
 struct Trie {
     root: Node,
 }
@@ -56,6 +57,8 @@ impl Trie {
         node.is_end = true;
     }
 
+    /// search for a specific word
+    /// the last letter must have is_end flag as true
     fn search(&self, word: String) -> bool {
         // only read the trie, so we need &self.root not &mut self.root here
         // however, the variable node will be reassigned at every step of walking down the trie,
@@ -78,16 +81,51 @@ impl Trie {
 
     /// Return true if there is any word in the trie that starts with the given prefix.
     // Same logic as search method
-    // only difference is as long as each node existing in the trie, always return true regardless the last node's is_end flag
-    fn prefix_search(&self, word: String) -> bool {
+    // only difference is as long as each node existing in the trie, always return true regardless if the last node's is_end flag
+    fn prefix_search(&self, prefix: String) -> bool {
         let mut node = &self.root;
-        for ch in word.chars() {
+        for ch in prefix.chars() {
             match node.children.get(&ch) {
                 Some(child) => node = child,
                 None => return false,
             }
         }
         true
+    }
+
+    // wildcard means using "." to match any char once
+    fn wildcard_search(&self, word: String) -> bool {
+        Self::wildcard_match(word.chars(), &self.root)
+    }
+
+    // notes:
+    // each .next() method will consume one char,
+    // for example:
+    // let mut it = "hello".chars();
+    // it.next();  // consumes 'h', chars now are "ello"
+    // it.next();  // consumes 'e', chars now are "llo"
+    fn wildcard_match(mut chars: Chars, node: &Node) -> bool {
+        if let Some(ch) = chars.next() {
+            if ch == '.' { // search all children
+                for child in node.children.values() {
+                    if Self::wildcard_match(chars.clone(), child) {
+                        return true;
+                    }
+                }
+                return false;
+            } else { // normal search
+                if let Some(child) = node.children.get(&ch) {
+                    return Self::wildcard_match(chars, child);
+                } else {
+                    return false;
+                }
+            }
+        }
+
+        // all chars are consumed.
+        // if one . represents one char, this is the end for both chars and nodes
+        // if one . represents multiple chars, this is the end of the chars but not necessarily the end of the nodes
+        node.is_end
     }
 
     /// Remove a word from the trie. Returns true if the word was present and removed.
@@ -110,11 +148,13 @@ impl Trie {
                     // 1. no children
                     // 2. not marked as a word end
                     node.children.is_empty() && !node.is_end
-                } else { // this else branch represents the middle of the input word
+                } else {
+                    // this else branch represents the middle of the input word
                     // path doesn't exist, word not presents
                     false
                 }
-            } else { // this else branch represents the end of the input word
+            } else {
+                // this else branch represents the end of the input word
                 // reach the end of the input word
                 // if is_end set, unset it and signal whether the node can be pruned
                 if node.is_end {
@@ -185,7 +225,30 @@ fn test_prefix_trie_remove() {
     assert!(tree.search(String::from("Hello")));
     assert!(!tree.search(String::from("He")));
 
-
     // remove not existing word
     assert!(!tree.remove(String::from("abd")));
+}
+
+#[test]
+fn test_wildcard_trie() {
+    let mut trie = Trie::new();
+
+    trie.insert(String::from("hello"));
+    trie.insert(String::from("apple"));
+    trie.insert(String::from("hpplo"));
+    trie.insert(String::from("hepl"));
+
+    assert!(trie.wildcard_search(String::from("he..o")));
+    assert!(trie.wildcard_search(String::from("hel..")));
+    assert!(trie.wildcard_search(String::from("he...")));
+    assert!(trie.wildcard_search(String::from("he..")));
+    assert!(!trie.wildcard_search(String::from("h.")));
+    assert!(trie.wildcard_search(String::from("h..lo")));
+    assert!(!trie.wildcard_search(String::from("he..a")));
+    assert!(!trie.wildcard_search(String::from("..a")));
+    assert!(!trie.wildcard_search(String::from("..o")));
+    assert!(trie.wildcard_search(String::from("..llo")));
+    assert!(trie.wildcard_search(String::from(".....")));
+    assert!(trie.wildcard_search(String::from("....")));
+    assert!(!trie.wildcard_search(String::from("...")));
 }

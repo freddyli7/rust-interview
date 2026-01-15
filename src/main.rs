@@ -15,6 +15,7 @@ mod circular_queue;
 mod flatten_nested_list;
 mod h2o;
 mod in_mem_db;
+mod interative_bfs;
 mod lfu_cache;
 mod lru_cache_on;
 mod lru_cache_rc_refcell;
@@ -23,6 +24,7 @@ mod most_water;
 mod philosophers_eating;
 mod prefix_trie;
 mod print_in_order;
+mod recursive_dfs;
 mod single_resource;
 mod stack_using_linkedlist;
 mod stack_using_vec;
@@ -30,6 +32,7 @@ mod stack_using_vecdeque;
 mod swap_nodes;
 mod word_dictionary;
 mod worker_pool;
+mod static_dynamic_dispatch;
 
 pub trait LoopPrint {
     fn loop_print(&self);

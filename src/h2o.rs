@@ -3,6 +3,7 @@ use log::info;
 use std::cmp::PartialEq;
 use std::sync::{Arc, Condvar, Mutex, mpsc};
 use std::thread;
+use std::time::Duration;
 
 #[derive(Clone, Debug, Copy, Eq, PartialEq)]
 pub enum Element {
@@ -229,6 +230,7 @@ where
                 // break here so that producer threads will not be awakened
                 i += 1;
                 if i == requires {
+                    info!("[Thread Bond] enough H2O");
                     break;
                 }
 
@@ -297,6 +299,8 @@ where
         // Now producers see closed channels and exit
         handle_oxygen.join().unwrap();
         handle_hydrogen.join().unwrap();
+
+        thread::sleep(Duration::new(4, 0));
 
         dbg!(water_store.clone());
 
