@@ -33,6 +33,7 @@ mod swap_nodes;
 mod word_dictionary;
 mod worker_pool;
 mod static_dynamic_dispatch;
+mod kvlog_user;
 
 pub trait LoopPrint {
     fn loop_print(&self);
