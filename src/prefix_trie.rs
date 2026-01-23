@@ -106,14 +106,16 @@ impl Trie {
     // it.next();  // consumes 'e', chars now are "llo"
     fn wildcard_match(mut chars: Chars, node: &Node) -> bool {
         if let Some(ch) = chars.next() {
-            if ch == '.' { // search all children
+            if ch == '.' {
+                // search all children
                 for child in node.children.values() {
                     if Self::wildcard_match(chars.clone(), child) {
                         return true;
                     }
                 }
                 return false;
-            } else { // normal search
+            } else {
+                // normal search
                 if let Some(child) = node.children.get(&ch) {
                     return Self::wildcard_match(chars, child);
                 } else {

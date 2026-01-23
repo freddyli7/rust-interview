@@ -1077,6 +1077,7 @@ name = "rust-interview"
 version = "0.1.0"
 dependencies = [
  "bitflags",
+ "crc32fast",
  "env_logger",
  "futures",
  "indexmap",

@@ -16,6 +16,7 @@ mod flatten_nested_list;
 mod h2o;
 mod in_mem_db;
 mod interative_bfs;
+mod kvlog_user;
 mod lfu_cache;
 mod lru_cache_on;
 mod lru_cache_rc_refcell;
@@ -29,11 +30,11 @@ mod single_resource;
 mod stack_using_linkedlist;
 mod stack_using_vec;
 mod stack_using_vecdeque;
+mod static_dynamic_dispatch;
 mod swap_nodes;
+mod tx_prority_order;
 mod word_dictionary;
 mod worker_pool;
-mod static_dynamic_dispatch;
-mod kvlog_user;
 
 pub trait LoopPrint {
     fn loop_print(&self);
