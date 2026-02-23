@@ -35,6 +35,7 @@ mod swap_nodes;
 mod tx_prority_order;
 mod word_dictionary;
 mod worker_pool;
+mod generic_types_impl;
 
 pub trait LoopPrint {
     fn loop_print(&self);
